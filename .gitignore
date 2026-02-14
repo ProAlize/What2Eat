@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+*.log
+.env
+*.db
+*.db-journal
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+coverage/
+.cache/
+expo-cli/
