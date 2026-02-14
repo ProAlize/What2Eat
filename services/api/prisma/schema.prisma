@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Preferences {
+  id           String    @id @default(uuid())
+  userId       String    @default("default-user")
+  dietType     String?
+  allergies    String?
+  taste        String?
+  budgetMin    Float?
+  budgetMax    Float?
+  maxDistanceKm Float?
+  updatedAt    DateTime  @default(now()) @updatedAt
+}
+
+model Meal {
+  id             String   @id @default(uuid())
+  userId         String   @default("default-user")
+  restaurantName String?
+  itemName       String?
+  portion        Int
+  eatenAt        DateTime
+  note           String?
+  createdAt      DateTime @default(now())
+}
+
+model Restaurant {
+  id        String   @id @default(uuid())
+  name      String
+  category  String
+  rating    Float?
+  distance  Float?
+  address   String?
+  latitude  Float?
+  longitude Float?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
