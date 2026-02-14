@@ -9,17 +9,16 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "pnpm --parallel -r run dev",
-    "dev:api": "pnpm --filter @what2eat/api run dev",
-    "dev:mobile": "pnpm --filter @what2eat/mobile run dev",
-    "build": "pnpm -r run build",
-    "lint": "pnpm -r run lint",
-    "test": "pnpm -r run test",
-    "clean": "pnpm -r run clean"
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:api": "npm run dev -w @what2eat/api",
+    "dev:mobile": "npm run dev -w @what2eat/mobile",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "clean": "npm run clean --workspaces --if-present"
   },
   "engines": {
-    "node": ">=18.0.0",
-    "pnpm": ">=8.0.0"
+    "node": ">=18.0.0"
   },
   "devDependencies": {
     "typescript": "^5.3.0"

@@ -44,14 +44,14 @@ what2eat/
 
 ### Prerequisites
 - Node.js >= 18.0.0
-- pnpm >= 8.0.0
+- npm >= 9.0.0
 - For mobile development: Expo CLI
 
 ### Installation
 
 ```bash
 # Install dependencies
-pnpm install
+npm install
 
 # Copy environment variables
 cp .env.example .env
@@ -61,13 +61,13 @@ cp .env.example .env
 
 ```bash
 # Run both API and mobile
-pnpm dev
+npm run dev
 
 # Run API only
-pnpm dev:api
+npm run dev:api
 
 # Run mobile only
-pnpm dev:mobile
+npm run dev:mobile
 ```
 
 The API will be available at http://localhost:3000
