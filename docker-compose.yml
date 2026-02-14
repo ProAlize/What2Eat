@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./services/api:/app/services/api
+      - /app/services/api/node_modules
+    environment:
+      - DATABASE_URL=file:/app/data/dev.db
+      - NODE_ENV=development
+    working_dir: /app
+
+  mobile:
+    build:
+      context: .
+      dockerfile: Dockerfile.mobile
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./apps/mobile:/app/apps/mobile
+      - /app/apps/mobile/node_modules
+    environment:
+      - NODE_ENV=development
+    working_dir: /app

@@ -1,0 +1,19 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+COPY services/api/package*.json ./services/api/
+COPY packages/shared/package*.json ./packages/shared/
+
+RUN npm install --legacy-peer-deps
+
+COPY . .
+
+WORKDIR /app/services/api
+
+RUN npm run prisma:generate
+
+EXPOSE 3000
+
+CMD ["npm", "run", "dev"]

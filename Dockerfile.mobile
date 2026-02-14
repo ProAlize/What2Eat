@@ -1,0 +1,13 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+COPY apps/mobile/package*.json ./apps/mobile/
+
+RUN npm install --legacy-peer-deps
+
+COPY apps/mobile/ ./apps/mobile/
+
+EXPOSE 8081
+
+CMD ["npm", "run", "dev"]
