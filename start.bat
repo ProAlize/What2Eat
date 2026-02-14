@@ -6,6 +6,18 @@ echo   今天吃什么 - 解决每天吃什么的难题
 echo ========================================
 echo.
 
+REM 检查端口是否被占用
+echo [0/4] 检查端口 3000...
+netstat -ano | findstr ":3000" >nul
+if %errorlevel%==0 (
+    echo ⚠️ 端口 3000 已被占用，尝试终止现有进程...
+    for /f "tokens=5" %%a in ('netstat -ano ^| findstr ":3000" ^| findstr "LISTENING"') do (
+        taskkill /F /PID %%a >nul 2>&1
+    )
+    echo 已终止占用进程
+    timeout /t 2 >nul
+)
+
 echo [1/4] 检查并安装依赖...
 if not exist "node_modules" (
     echo 正在安装依赖，请稍候...
@@ -25,9 +37,9 @@ if not exist "services\api\node_modules" (
 
 echo [3/4] 初始化数据库...
 echo 正在生成 Prisma 客户端...
-call npm run prisma:generate --prefix services\api
+call npm run prisma:generate --prefix services\api 2>nul
 echo 正在同步数据库...
-call npm run prisma:push --prefix services\api
+call npm run prisma:push --prefix services\api 2>nul
 
 echo.
 echo ========================================
