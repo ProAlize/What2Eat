@@ -1,9 +1,3 @@
-export interface User {
-  id: string;
-  email: string;
-  createdAt: Date;
-}
-
 export interface Preferences {
   id: string;
   userId: string;
@@ -50,21 +44,6 @@ export interface MealRecommendation {
 }
 
 export type TimeSegment = 'breakfast' | 'lunch' | 'dinner' | 'late-night' | 'non-fixed';
-
-export interface AuthRequest {
-  email: string;
-  password: string;
-}
-
-export interface AuthResponse {
-  token: string;
-  user: User;
-}
-
-export interface RegisterRequest {
-  email: string;
-  password: string;
-}
 
 export interface UpdatePreferencesRequest {
   dietType?: string | null;

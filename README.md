@@ -5,7 +5,6 @@ A mobile app that solves the daily "What to eat today?" question by collecting m
 ## Features
 
 ### MVP Features
-- **User Authentication**: Register and login with email/password
 - **Preference Management**: Set dietary restrictions, allergies, taste preferences, budget, and max distance
 - **Restaurant Search**: Search restaurants by city, keyword, and radius (with mock fallback)
 - **Meal Logging**: Record meals with restaurant name, dish name, portion, and notes
@@ -36,7 +35,6 @@ what2eat/
 - **Mobile**: React Native (Expo) + TypeScript
 - **API**: Node.js + TypeScript + Express
 - **Database**: SQLite (dev) / PostgreSQL (prod) with Prisma ORM
-- **Authentication**: JWT
 - **API Documentation**: Swagger/OpenAPI
 - **LLM**: OpenAI (optional, with fallback)
 
@@ -80,17 +78,10 @@ The mobile app will be available at the Expo dev server
 | PORT | API server port | 3000 |
 | NODE_ENV | Environment | development |
 | DATABASE_URL | Database connection string | file:./dev.db |
-| JWT_SECRET | JWT signing secret | - |
-| JWT_EXPIRES_IN | JWT expiration time | 7d |
 | OPENAI_API_KEY | OpenAI API key (optional) | - |
 | RESTAURANT_API_PROVIDER | Restaurant API provider (optional) | mock |
 
 ## API Endpoints
-
-### Authentication
-- `POST /auth/register` - Register a new user
-- `POST /auth/login` - Login and get JWT token
-- `GET /me` - Get current user info
 
 ### Preferences
 - `GET /preferences` - Get user preferences

@@ -31,11 +31,6 @@
 ## Milestone B — Backend API + DB (Day 1)
 
 ### Required Endpoints (do not change paths/methods)
-Auth:
-- POST /auth/register
-- POST /auth/login
-- GET /me
-
 Preferences:
 - GET /preferences
 - PUT /preferences
@@ -53,8 +48,7 @@ Recommendation:
   - each item has reason
 
 ### DB Schema (suggested; may adjust but keep semantics)
-- User(id, email, passwordHash, createdAt)
-- Preferences(userId, dietType, allergies, taste, budgetMin, budgetMax, maxDistanceKm, updatedAt)
+- Preferences(id, userId, dietType, allergies, taste, budgetMin, budgetMax, maxDistanceKm, updatedAt)
 - Meal(id, userId, restaurantName, itemName, portion, eatenAt, note)
 - (optional) RestaurantCache(...)
 
@@ -64,7 +58,6 @@ Recommendation:
 
 ### Tests (>= 5)
 Cover at least:
-- auth
 - preferences
 - meals
 - recommendations
@@ -72,7 +65,7 @@ Cover at least:
 
 ### Acceptance Criteria
 - Swagger accessible
-- Script/Postman can run: register→login→set prefs→create meal→get recommendations
+- Script/Postman can run: set prefs→create meal→get recommendations
 - >= 5 unit tests passing
 
 ### Commit Requirement
